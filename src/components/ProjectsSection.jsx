@@ -1,74 +1,133 @@
-const projects = [
-  {
-    id: 1,
-    title: "Monte Carlo Retirement Simulator",
-    description:
-      "An interactive simulator where users can model contribution schedules, asset allocations, and test outcomes with Monte Carlo simulations. Built with Python and Pandas, using historical market and CPI data.",
-    tags: ["Python"],
-    github: "https://github.com/bullsburna/Retirement-Simulator",
-  },
-  {
-    id: 2,
-    title: "Euchre AI Bot",
-    description:
-      "Building out a fully playable Euchre game with a few house rules. Doing research currently on how best to implement the bots using reinforcement learning for competitive games.",
-    tags: ["Python"],
-    github: "https://github.com/bullsburna/EuchreGame",
-  },
-  {
-    id: 3,
-    title: "Personal Website",
-    description:
-      "This portfolio site, built with React and Tailwind includes smooth animations, project highlights, and some interactive elements.",
-    tags: ["React", "TailwindCSS"],
-    github: "https://github.com/bullsburna/Personal-Website",
-  },
-];
+import { useState } from "react";
+import { ArrowUpRight, Github } from "lucide-react";
+import rows from "../projection.json";
 
-export const ProjectsSection = () => {
+const money = (n) =>
+  n >= 1e6
+    ? "$" + (n / 1e6).toFixed(2) + "M"
+    : "$" + Math.round(n / 1000) + "k";
+const points = rows.map((row, i) =>
+  row.map((v) => [(i * 480) / (rows.length - 1), 180 - (175 * v) / 5600000]),
+);
+const line = (j) => points.map((row) => row[j].join(","));
+
+function Projection() {
+  const [index, setIndex] = useState(rows.length - 1);
+  const [low, mid, high] = rows[index];
+  const [x, y] = points[index][1];
   return (
-    <section id="projects" className="py-24 px-4 relative scroll-mt-28">
-      <div className="container mx-auto max-w-6xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center text-foreground">
-          Featured <span className="text-primary">Projects</span>
-        </h2>
-        <p className="text-center text-foreground/70 mb-12 max-w-2xl mx-auto">
-          Here are some of the projects I have been working on recently.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project) => (
-            <article
-              key={project.id}
-              className="rounded-2xl border border-border bg-card/60 backdrop-blur-sm p-6 flex flex-col card-hover"
-            >
-              <h3 className="text-xl font-semibold mb-3 text-foreground">{project.title}</h3>
-              <p className="mb-5 flex-grow text-sm text-foreground/75 leading-relaxed">{project.description}</p>
-              <div className="flex flex-wrap gap-2 mb-6">
-                {project.tags.map(
-                  (tag, idx) =>
-                    tag && (
-                      <span
-                        key={idx}
-                        className="px-2.5 py-1 text-xs rounded-full border border-border bg-background/60 text-foreground/75"
-                      >
-                        {tag}
-                      </span>
-                    )
-                )}
-              </div>
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-auto inline-flex items-center justify-center text-sm font-medium px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition"
-              >
-                View on GitHub
-              </a>
-            </article>
-          ))}
+    <figure>
+      <div className="readout">
+        <div>
+          <small>Median balance</small>
+          <strong>{money(mid)}</strong>
         </div>
+        <label htmlFor="age">Age {31 + index}</label>
       </div>
+      <svg
+        viewBox="-6 -6 492 192"
+        role="img"
+        aria-label="Simulated savings from age 31 to 65. The shaded range spans the 5th to 95th percentile."
+      >
+        {[0, 45, 90, 135, 180].map((v) => (
+          <path
+            key={v}
+            d={"M0 " + v + "h480"}
+            stroke="#ffffff35"
+            strokeDasharray="3 4"
+          />
+        ))}
+        <polygon
+          points={[...line(0), ...line(2).reverse()].join(" ")}
+          fill="#60c9cc4d"
+        />
+        <polyline
+          points={line(1).join(" ")}
+          fill="none"
+          stroke="#7adaca"
+          strokeWidth="3"
+        />
+        <path d={"M" + x + " 0V180"} stroke="#fff" strokeDasharray="3 4" />
+        <circle cx={x} cy={y} r="5" fill="white" />
+      </svg>
+      <input
+        id="age"
+        type="range"
+        min="0"
+        max={rows.length - 1}
+        value={index}
+        aria-valuetext={"Age " + (index + 31) + ", median " + money(mid)}
+        onChange={(e) => setIndex(Number(e.target.value))}
+      />
+      <figcaption>
+        5th–95th percentile{" "}
+        <b>
+          {money(low)} – {money(high)}
+        </b>
+      </figcaption>
+    </figure>
+  );
+}
+
+export function ProjectsSection() {
+  return (
+    <section id="projects" className="section">
+      <h2>Selected work</h2>
+      <article className="feature">
+        <Projection />
+        <div>
+          <small>
+            <i /> Live project
+          </small>
+          <h3>Retirement Lab</h3>
+          <p>
+            How long could your savings last? Compare three withdrawal
+            strategies across five accounts while adjusting for taxes, inflation
+            and life events.
+          </p>
+          <div className="tags">
+            {["Python", "SQLite", "Streamlit", "Plotly"].map((t) => (
+              <span key={t}>{t}</span>
+            ))}
+          </div>
+          <div className="links">
+            <a className="btn" href="https://retirement-lab.streamlit.app/">
+              Launch simulator <ArrowUpRight />
+            </a>
+            <a href="https://github.com/bullsburna/Retirement-Simulator">
+              <Github /> Code
+            </a>
+          </div>
+          <details>
+            <summary>How the chart works</summary>
+            <p>
+              Move the slider to explore a saved run of 1,000 scenarios. Each
+              path samples three-year blocks of stock returns, Treasury returns
+              and inflation together. The example starts at age 30 with $30,000
+              and a 70/30 mix. Balances are in 2026 dollars.
+            </p>
+            <p>
+              The line tracks the median across paths at each age. The shaded
+              area covers the middle 90%. A different historical window can
+              change the results.
+            </p>
+            <a href="https://github.com/bullsburna/Retirement-Simulator/blob/main/ADVANCED.md">
+              Model assumptions <ArrowUpRight />
+            </a>
+          </details>
+        </div>
+      </article>
+      <aside>
+        <small>In progress</small>
+        <h3>Euchre</h3>
+        <p>
+          Building a Python card game to explore how bots make decisions with
+          incomplete information.
+        </p>
+        <a href="https://github.com/bullsburna/EuchreGame">
+          View code <ArrowUpRight />
+        </a>
+      </aside>
     </section>
   );
-};
+}

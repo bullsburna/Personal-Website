@@ -1,12 +1,21 @@
-# React + Vite
+# Brian Jett · Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React and Vite site for my work in financial analytics, software projects and life in Chicago. The homepage includes an interactive example from [Retirement Lab](https://retirement-lab.streamlit.app/).
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Use Node 22.12+ and run `npm ci`, then `npm run dev`. Run `npm run lint`, `npm run build` and `npm run preview` before publishing. Serve the contents of dist at the domain root. Keep the source directory private on the web server. The build excludes the legacy résumé PDF from dist. Git history and the original public folder still contain the file.
 
-## Expanding the ESLint configuration
+## Updates
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Change job descriptions and education once in src/pages/Home.jsx. The portfolio and printable #resume view share them.
+- Edit src/components/ProjectsSection.jsx to feature a launch. Keep prototypes labeled until a working demo is available.
+- Update travel images in AboutSection and books and podcasts in CurrentlyConsumingSection. Filenames are case-sensitive.
+
+## Reproducing the chart
+
+The slider reads saved results, without a network request. In [Retirement Simulator](https://github.com/bullsburna/Retirement-Simulator) use Advanced mode defaults from PR 4 with bundled CPI, ages 30 to 65, $30,000 total opening assets, $80,000 salary, 70% SP500 and 30% UST10 in each account, 1,000 paths, three-year blocks and seed 42. Export annual results under Brokerage first. Save the rounded p5, p50 and p95 columns for end-of-year ages 30 through 64 as arrays of dollars in src/projection.json. The slider labels the following birthday. These are illustrative real balances.
+
+## Review
+
+Test the mobile menu and Escape, keyboard navigation, age slider endpoints, model notes, external links, galleries, email and résumé print preview. Check desktop and narrow screens including 320 px. CI runs lint, build and file checks.

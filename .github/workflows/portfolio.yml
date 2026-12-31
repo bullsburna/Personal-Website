@@ -1,0 +1,21 @@
+name: Portfolio
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Check public files
+        run: |
+          test -s dist/index.html
+          test -s dist/images/Headshot.jpg
+          test ! -e dist/images/Jett_Brian_Resume.pdf

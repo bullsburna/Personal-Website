@@ -1,49 +1,53 @@
-export const HeroSection = () => {
+import { ArrowDown, Github, ArrowUpRight } from "lucide-react";
+
+export function HeroSection() {
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center px-4 bg-background text-foreground overflow-hidden"
-    >
-      <div className="absolute inset-0 hero-grid opacity-55" aria-hidden="true" />
-      <div
-        className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(37,99,235,0.16),transparent_38%),radial-gradient(circle_at_80%_35%,rgba(59,130,246,0.14),transparent_40%)]"
-        aria-hidden="true"
-      />
-
-      <div className="container max-w-5xl mx-auto text-center z-10">
-        <div className="space-y-7">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight">
-            <span className="opacity-0 animate-fade-in"> Hello,</span>
-            <span className="opacity-0 animate-fade-in-delay-1"> I am</span>
-            <span className="opacity-0 animate-fade-in-delay-2 text-primary"> Brian Jett</span>
-          </h1>
-          <p className="text-base md:text-xl text-foreground/80 max-w-3xl mx-auto opacity-0 animate-fade-in-delay-3">
-            I am always on the lookout for new subjects to dive into. This website shares a little
-            about me. From my interests, to my projects, and what I am currently exploring. Take a
-            look around and enjoy!
-          </p>
-        </div>
-
-        <div className="pt-8 opacity-0 animate-fade-in-delay-4 flex items-center justify-center gap-3 flex-wrap">
-          <a href="#projects" className="cosmic-button">
-            View My Work
+    <section className="hero">
+      <div className="intro">
+        <h1>Brian Jett</h1>
+        <p className="lead">
+          I’m a Consultant at <b>FactSet</b> based in Chicago, with interests in
+          data science, financial analytics and software development.
+        </p>
+        <p>
+          I enjoy building tools that turn complex data into practical decisions.
+        </p>
+        <div className="links">
+          <a href="#projects" className="btn">
+            View projects <ArrowDown />
           </a>
-          <a
-            href="/images/Jett_Brian_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary/10 transition-colors duration-200"
-          >
-            View Resume
-          </a>
-          <a
-            href="#about"
-            className="px-6 py-2 rounded-full border border-border text-foreground/90 hover:border-primary hover:text-primary transition-colors duration-200"
-          >
-            Learn More
+          <a href="https://github.com/bullsburna">
+            <Github /> GitHub <ArrowUpRight />
           </a>
         </div>
       </div>
+      <div className="portrait">
+        <img
+          src="/images/Headshot.jpg"
+          alt="Brian Jett"
+          width="643"
+          height="643"
+          fetchPriority="high"
+        />
+      </div>
+      <svg
+        className="skyline"
+        viewBox="0 0 1120 118"
+        fill="none"
+        stroke="currentColor"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          opacity=".36"
+          d="M0 117h88v-6h35v-7h23v7h35V96h18v6h52V88h16v10h10V73h20v28h34V81h17v11h35V75h22v19h44V70h14V53h18v39h42V43h16v38h38V66h33v21h29V45h17v47h31V69h23v27h36V76h14V63h12v32h44V75h27v31h41V93h12v15h44v-4h23v7h39v6h89"
+        />
+        <path
+          fill="var(--paper)"
+          d="M0 117H175v-4h42v-7h28V94h14v14h32V87h9V65h15v32h12V58h17v16h15v24h11V87h11V60h6V38h6V24h18v32h7v21h6v17h10V64h13v34h16V81h24V53h6V41h11v12h6v46h13V74h11V63h17v27h12V51h5V41h5V33h8v8h5v10h5v37h11V74h8V62h9v12h6v19h18V60h5V49h14V77h8V43h16v52h21V73h15v13h18l6 -55h19l6 55h15V59h15v31h15V70h9v-5h6v5h6v31h24V87h14v14h18v9h35v7H1120"
+        />
+        <path d="M396 24V4m11 20V4m-14 34v59m18 -41v41m166 -64V17m177 14V10m13 21V10M0 117H1120" />
+      </svg>
     </section>
   );
-};
+}
