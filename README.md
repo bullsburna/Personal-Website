@@ -10,7 +10,7 @@ Use Node 22.12+ and run `npm ci`, then `npm run dev`. Run `npm run lint`, `npm r
 
 - Change job descriptions and education once in src/pages/Home.jsx. The portfolio and printable #resume view share them.
 - Edit src/components/ProjectsSection.jsx to feature a launch. Keep prototypes labeled until a working demo is available.
-- Update travel images in AboutSection and books and podcasts in CurrentlyConsumingSection. Filenames are case-sensitive.
+- Update travel images in AboutSection. Filenames are case-sensitive.
 
 ## Reproducing the chart
 
