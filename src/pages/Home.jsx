@@ -10,9 +10,9 @@ import { ViewMoreButton } from "../components/ViewMoreButton";
 const jobs = [
   [
     "FactSet",
-    "Fixed Income Consultant",
+    "Consultant",
     "Feb 2026 — Present",
-    "I help clients investigate fixed income pricing, portfolio analytics and risk data. I also walk teams through the tools they use to monitor their portfolios.",
+    "I help investment professionals analyze fixed income portfolios and measure risk. I investigate pricing discrepancies, check security data and build Excel dashboards for recurring reports.",
   ],
   [
     "Synchrony",

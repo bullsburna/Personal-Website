@@ -39,12 +39,12 @@ function Projection() {
         ))}
         <polygon
           points={[...line(0), ...line(2).reverse()].join(" ")}
-          fill="#fb99654d"
+          fill="#60c9cc4d"
         />
         <polyline
           points={line(1).join(" ")}
           fill="none"
-          stroke="#ff996a"
+          stroke="#7adaca"
           strokeWidth="3"
         />
         <path d={"M" + x + " 0V180"} stroke="#fff" strokeDasharray="3 4" />
