@@ -228,8 +228,7 @@ h3 {
 }
 .feature,
 .about,
-.qualifications,
-.shelf {
+.qualifications {
   display: grid;
   align-items: center;
   grid-template-columns: 1.12fr 1fr;
@@ -268,7 +267,6 @@ summary {
 details p,
 .job p,
 .qualifications p,
-.media p,
 aside p {
   font-size: 16px;
   margin: 9px 0;
@@ -338,12 +336,27 @@ aside {
   letter-spacing: 0.04em;
 }
 .qualifications {
+  grid-template-columns: 2fr 1fr;
+  gap: 32px;
   align-items: start;
   border-top: 1px solid var(--line);
   padding-top: 40px;
 }
-.qualifications h3,
-.shelf h3 {
+.qualifications p {
+  max-width: none;
+}
+.graduation {
+  white-space: nowrap;
+}
+.resume .qualifications {
+  grid-template-columns: 1fr;
+}
+@media screen and (max-width: 1160px) {
+  .qualifications {
+    grid-template-columns: 1fr;
+  }
+}
+.qualifications h3 {
   margin-bottom: 22px;
 }
 .about {
@@ -376,29 +389,6 @@ aside {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-}
-.shelf {
-  padding-bottom: 70px;
-  align-items: start;
-  row-gap: 0;
-}
-.shelf h3 {
-  grid-column: 1/-1;
-}
-.media {
-  display: flex;
-  gap: 24px;
-}
-.media img {
-  width: 28%;
-  height: 180px;
-  object-fit: contain;
-  object-position: top;
-}
-.media strong {
-  display: block;
-  margin-top: 10px;
-  font-size: 19px;
 }
 footer .links a:last-child {
   margin-left: auto;
@@ -439,8 +429,7 @@ footer .links a:last-child {
     gap: 5%;
     padding: 55px 0 86px;
   }
-  .feature,
-  .shelf {
+  .feature {
     gap: 32px;
   }
   .job {
@@ -505,7 +494,6 @@ footer .links a:last-child {
   .hero,
   .feature,
   .about,
-  .shelf,
   .qualifications,
   aside,
   .job,
@@ -567,15 +555,6 @@ footer .links a:last-child {
   .job small {
     grid-row: 2;
   }
-  .shelf h3 {
-    margin: 0;
-  }
-  .media img {
-    height: 145px;
-  }
-  .shelf {
-    padding-bottom: 44px;
-  }
   footer .links {
     flex-direction: column;
     align-items: start;
@@ -612,7 +591,6 @@ footer .links a:last-child {
   .hero,
   #projects,
   .about,
-  .shelf,
   footer {
     display: none;
   }
@@ -654,9 +632,10 @@ footer .links a:last-child {
     padding: 10pt 0 0;
   }
   .qualifications {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
     margin-bottom: 12pt;
+  }
+  .qualifications > div + div {
+    margin-top: 10pt;
   }
   .job small {
     font-size: 8pt;

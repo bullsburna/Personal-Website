@@ -4,7 +4,6 @@ import { Navbar } from "../components/Navbar";
 import { HeroSection } from "../components/HeroSection";
 import { ProjectsSection } from "../components/ProjectsSection";
 import { AboutSection } from "../components/AboutSection";
-import { CurrentlyConsumingSection } from "../components/CurrentlyConsumingSection";
 import { ViewMoreButton } from "../components/ViewMoreButton";
 
 const jobs = [
@@ -19,12 +18,6 @@ const jobs = [
     "Credit Analyst Intern",
     "Jun — Aug 2024",
     "I analyzed over a million data points to evaluate credit approvals and line assignments, then presented the findings to the teams responsible for lending policy.",
-  ],
-  [
-    "University of Illinois",
-    "Machine Learning Research Assistant",
-    "Sep — Dec 2023",
-    "I explored relationships between genetic markers and disease inheritance using statistical tests, cross-validation and visualizations.",
   ],
 ];
 const email = "brianjett31@gmail.com";
@@ -50,9 +43,9 @@ function Background() {
           <p>
             Master of Computer Science · Part-time, in progress
             <br />
-            BS in Information Science + Data Science · December 2025
-            <br />
-            Minor in Computer Science
+            B.S. in Information Science + Data Science, minor in Computer Science
+            {" · "}
+            <span className="graduation">December 2025</span>
           </p>
         </div>
         <div>
@@ -115,12 +108,7 @@ export function Home() {
             retirement-lab.streamlit.app
           </a>
         </section>
-        {!resume && (
-          <>
-            <AboutSection />
-            <CurrentlyConsumingSection />
-          </>
-        )}
+        {!resume && <AboutSection />}
       </main>
       {!resume && (
         <footer id="contact" className="section">
