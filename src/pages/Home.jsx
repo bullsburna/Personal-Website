@@ -48,9 +48,9 @@ function Background() {
           <h3>Education</h3>
           <strong>University of Illinois Urbana-Champaign</strong>
           <p>
-            Master of Computer Science · In progress
+            Master of Computer Science · Part-time, in progress
             <br />
-            BS in Information Science + Data Science · 2025
+            BS in Information Science + Data Science · December 2025
             <br />
             Minor in Computer Science
           </p>

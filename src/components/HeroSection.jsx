@@ -6,12 +6,11 @@ export function HeroSection() {
       <div className="intro">
         <h1>Brian Jett</h1>
         <p className="lead">
-          I’m a Consultant at <b>FactSet</b> and a Master of Computer Science
-          student at the <b>University of Illinois Urbana-Champaign</b>.
+          I’m a Consultant at <b>FactSet</b> based in Chicago, with interests in
+          data science, financial analytics and software development.
         </p>
         <p>
-          My interests span data science, financial analytics and software
-          development.
+          I enjoy building tools that turn complex data into practical decisions.
         </p>
         <div className="links">
           <a href="#projects" className="btn">
